@@ -1,5 +1,12 @@
 # Maintained fork and upstream return plan
 
+## Current status — production uses upstream
+
+On 7 December 2026 production returned to Ian Byrne's UKHO Tides v1.1.3.
+Our fork is uninstalled and removed from Marketplace. Keep this repository as
+historical/reference material, rather than an active production update source.
+[Return verification and rollback](session-reports/2026-12-07-return-to-upstream.md).
+
 This fork starts from Ian Byrne's MIT-licensed integration, upstream commit
 `4a62c25` (version 1.1.2). The original license and history are retained.
 The `upstream` Git remote tracks the original repository. No UKHO service or
@@ -8,8 +15,9 @@ prediction algorithm is replaced.
 The owner has reported the compatibility problem in
 [upstream issue #43](https://github.com/ianByrne/HASS-ukho_tides/issues/43).
 Keep that issue as the place to track an upstream response.
-The existing upstream compatibility monitor should remain active. An upstream
-patch is a candidate for review, not a trigger for automatic installation.
+Upstream fixed issue #43 in merged PRs #44/#45 and released v1.1.3 on
+6 December 2026. The compatibility monitor was deleted after detecting that
+release. The owner subsequently authorised the verified return to upstream.
 
 Our maintained source is [mark4068-dotcom/UKHO-Tides](https://github.com/mark4068-dotcom/UKHO-Tides),
 with `main` as the default branch and **HLM UKHO Tides** as the display name.
@@ -72,12 +80,12 @@ property are both addressed. Review any entity ID, schema, attribute or client
 dependency changes. Run these regression tests against the candidate upstream
 code before accepting it.
 
-If its identity/schema contract remains compatible, return by replacing the
-integration files and switching HACS to the upstream repository; retain the
-same config entry. Repeat the deployment checks above. Keep the fork available
-until the upstream version has passed live observation. There is no need to
-maintain a separate API key or recreate dashboard entities solely to switch
-between compatible versions.
+The completed return followed the managed source-switch procedure above:
+back up configuration/settings, remove the old config entry, uninstall/forget
+our Marketplace repository, install upstream v1.1.3, restart Core, and recreate
+Cowes through its normal flow. The config entry ID changes, while station
+unique ID and sensor entity ID stay the same. No new API key or dashboard
+rewrite is needed. Ordinary upstream releases do not need this source switch.
 
 ## Development
 

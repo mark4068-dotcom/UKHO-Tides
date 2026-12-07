@@ -1,5 +1,12 @@
 # HLM UKHO Tides
 
+**Production returned to upstream on 7 December 2026.** Use
+[Ian Byrne's UKHO Tides](https://github.com/ianByrne/HASS-ukho_tides), release
+v1.1.3 or later, for production updates. This compatibility fork is no longer
+installed or registered in Home Assistant's Marketplace. It is retained for
+reference and rollback; routine deployments should not reinstall it.
+See [the upstream return record](docs/session-reports/2026-12-07-return-to-upstream.md).
+
 This is Mark's maintained compatibility fork of Ian Byrne's UKHO integration,
 based on upstream version 1.1.2. It retains the UKHO feed and existing sensor
 identities. See [the changelog](CHANGELOG.md) and
